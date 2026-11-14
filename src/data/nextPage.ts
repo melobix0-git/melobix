@@ -19,11 +19,11 @@ export interface NextPageInfo {
 export const nextPages: Record<string, NextPageInfo> = {
   "/": {
     label: "Home",
-    theme: "dark-neon",
+    theme: "melobix",
     vibe: "Welcome · Let's build",
     kicker: "Back to the start",
     teaser:
-      "Where design meets code — the full picture of what I build, in neon.",
+      "Where design meets code — the full picture of what I build, in the Melobix brand colors.",
     cta: "Back to Home",
   },
   "/projects": {

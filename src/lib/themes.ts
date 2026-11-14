@@ -1,5 +1,5 @@
 export type ThemeName =
-  "dark-neon" | "monochrome" | "earthy" | "glass" | "cyberpunk" | "matrix";
+  "melobix" | "monochrome" | "earthy" | "glass" | "cyberpunk" | "matrix";
 
 /**
  * Each route gets its own visual theme. The theme name is applied as
@@ -7,7 +7,7 @@ export type ThemeName =
  * for each one.
  */
 const routeThemes: Record<string, ThemeName> = {
-  "/": "dark-neon",
+  "/": "melobix",
   "/projects": "monochrome",
   "/about": "earthy",
   "/services": "glass",
@@ -16,7 +16,7 @@ const routeThemes: Record<string, ThemeName> = {
 
 export function themeForPath(path: string): ThemeName {
   const normalized = path.replace(/\/+$/, "") || "/";
-  return routeThemes[normalized] ?? "dark-neon";
+  return routeThemes[normalized] ?? "melobix";
 }
 
 export function applyTheme(theme: ThemeName) {
