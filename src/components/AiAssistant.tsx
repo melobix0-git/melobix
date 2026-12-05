@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useLocation } from "wouter";
+import { createPortal } from "react-dom";
 import { askAssistant, type AiMessage } from "@/lib/ai";
 
 interface ChatMessage extends AiMessage {
@@ -141,7 +142,7 @@ export default function AiAssistant() {
     void send(input);
   };
 
-  return (
+  return createPortal(
     <>
       <button
         type="button"
@@ -151,17 +152,34 @@ export default function AiAssistant() {
         aria-label={
           open ? "Close Melobix AI assistant" : "Open Melobix AI assistant"
         }
-        className="fixed bottom-5 right-5 z-[70] flex h-14 w-14 items-center justify-center rounded-full shadow-2xl transition hover:scale-105"
+        className="fixed z-[100] flex h-14 items-center justify-center gap-2 rounded-full px-4 shadow-2xl transition hover:scale-105"
         style={{
+          bottom: "calc(1rem + env(safe-area-inset-bottom, 0px))",
+          right: "calc(1rem + env(safe-area-inset-right, 0px))",
           background: "var(--accent1)",
           color: "var(--on-accent)",
           boxShadow:
             "0 18px 45px -12px color-mix(in srgb, var(--accent1) 70%, transparent)",
         }}
       >
-        <span aria-hidden="true" className="text-2xl">
-          {open ? "×" : "✦"}
-        </span>
+        <svg
+          aria-hidden="true"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          {open ? (
+            <path d="m6 6 12 12M6 18 18 6" />
+          ) : (
+            <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z" />
+          )}
+        </svg>
+        <span className="text-sm font-bold">{open ? "Close" : "Ask AI"}</span>
       </button>
 
       {open && (
@@ -169,8 +187,11 @@ export default function AiAssistant() {
           id="melobix-ai-panel"
           role="dialog"
           aria-label="Melobix AI assistant"
-          className="fixed bottom-24 right-5 z-[70] flex max-h-[70vh] w-[min(92vw,24rem)] flex-col overflow-hidden rounded-3xl border backdrop-blur-xl"
+          className="fixed z-[100] flex w-[min(calc(100vw-2rem),24rem)] flex-col overflow-hidden rounded-3xl border backdrop-blur-xl"
           style={{
+            bottom: "calc(5.5rem + env(safe-area-inset-bottom, 0px))",
+            right: "calc(1rem + env(safe-area-inset-right, 0px))",
+            maxHeight: "calc(100dvh - 7rem - env(safe-area-inset-bottom, 0px))",
             background: "var(--card)",
             borderColor: "var(--border)",
             color: "var(--text)",
@@ -179,7 +200,7 @@ export default function AiAssistant() {
           }}
         >
           <header
-            className="border-b px-5 py-4"
+            className="shrink-0 border-b px-5 py-4"
             style={{ borderColor: "var(--border)" }}
           >
             <p
@@ -198,7 +219,7 @@ export default function AiAssistant() {
 
           <div
             ref={scrollRef}
-            className="flex-1 space-y-3 overflow-y-auto px-4 py-4"
+            className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4"
           >
             {messages.map(message => (
               <div
@@ -252,7 +273,7 @@ export default function AiAssistant() {
           </div>
 
           <div
-            className="border-t px-4 py-3"
+            className="shrink-0 border-t px-4 py-3"
             style={{ borderColor: "var(--border)" }}
           >
             <div className="mb-3 flex flex-wrap gap-2">
@@ -282,7 +303,7 @@ export default function AiAssistant() {
                 value={input}
                 onChange={event => setInput(event.target.value)}
                 placeholder="Ask or say: run CTRIQUEST on my idea"
-                className="min-w-0 flex-1 rounded-full border bg-transparent px-4 py-2.5 text-sm outline-none"
+                className="min-w-0 flex-1 rounded-full border bg-transparent px-4 py-2.5 text-base outline-none"
                 style={{ borderColor: "var(--border)", color: "var(--text)" }}
               />
               <button
@@ -300,6 +321,7 @@ export default function AiAssistant() {
           </div>
         </section>
       )}
-    </>
+    </>,
+    document.body
   );
 }
