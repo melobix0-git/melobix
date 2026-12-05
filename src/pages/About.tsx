@@ -245,14 +245,14 @@ export default function About() {
             <div className="mt-8 text-center">
               <Magnetic>
                 <Link
-                  href="/ctriquest"
+                  href="/services#ctriquest"
                   className="inline-block rounded-full px-8 py-4 font-semibold transition-transform hover:scale-105"
                   style={{
                     background: "var(--accent1)",
                     color: "var(--on-accent)",
                   }}
                 >
-                  Try the free CTRIQUEST™ evaluator →
+                  Try the CTRIQUEST™ AI evaluator →
                 </Link>
               </Magnetic>
               <p className="mt-3 text-sm" style={{ color: "var(--muted)" }}>

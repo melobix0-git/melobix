@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import CtriquestEvaluator from "@/components/CtriquestEvaluator";
 import Magnetic from "@/components/Magnetic";
 import Parallax from "@/components/Parallax";
 import Reveal, { type RevealVariant } from "@/components/Reveal";
@@ -287,6 +288,17 @@ export default function Services() {
                 ))}
               />
             </div>
+          </div>
+        </section>
+
+        {/* CTRIQUEST AI evaluator */}
+        <section
+          id="ctriquest"
+          className="scroll-mt-24 py-20 border-t"
+          style={{ borderColor: "var(--border)" }}
+        >
+          <div className="container">
+            <CtriquestEvaluator />
           </div>
         </section>
 

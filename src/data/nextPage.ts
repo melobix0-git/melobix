@@ -44,15 +44,6 @@ export const nextPages: Record<string, NextPageInfo> = {
       "The engineer-turned-creative behind the work, and the framework he thinks with.",
     cta: "Meet Wonders",
   },
-  "/ctriquest": {
-    label: "Idea Lab",
-    theme: "melobix",
-    vibe: "Free · CTRIQUEST™",
-    kicker: "Test the idea",
-    teaser:
-      "Run any idea through CTRIQUEST™ — free, private, and straight in your browser.",
-    cta: "Open Idea Lab",
-  },
   "/services": {
     label: "Services",
     theme: "glass",

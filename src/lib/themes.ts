@@ -10,7 +10,6 @@ const routeThemes: Record<string, ThemeName> = {
   "/": "melobix",
   "/projects": "monochrome",
   "/about": "earthy",
-  "/ctriquest": "melobix",
   "/services": "glass",
   "/contact": "matrix",
 };
