@@ -175,6 +175,33 @@ async function callOpenAI(messages, { json = false } = {}) {
   return data?.choices?.[0]?.message?.content || "";
 }
 
+async function callGroq(messages, { json = false } = {}) {
+  const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
+    },
+    signal: AbortSignal.timeout(25000),
+    body: JSON.stringify({
+      model: process.env.GROQ_MODEL || "openai/gpt-oss-20b",
+      messages,
+      temperature: 0.2,
+      ...(json ? { response_format: { type: "json_object" } } : {}),
+    }),
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok) {
+    // Keep provider responses and credentials out of browser errors and logs.
+    throw new Error(`Groq request failed (${res.status})`);
+  }
+  const content = data?.choices?.[0]?.message?.content;
+  if (typeof content !== "string" || !content.trim()) {
+    throw new Error("Groq returned an empty response");
+  }
+  return content;
+}
+
 async function callPollinations(messages, { json = false } = {}) {
   const payload = {
     model: process.env.POLLINATIONS_MODEL || "gpt-oss-20b",
@@ -215,6 +242,11 @@ async function callPollinations(messages, { json = false } = {}) {
 }
 
 async function callAi(messages, options = {}) {
+  if (process.env.GROQ_API_KEY) {
+    // Do not silently move Groq requests to a paid or different provider.
+    const content = await callGroq(messages, options);
+    return { provider: "groq", content };
+  }
   if (process.env.OPENAI_API_KEY) {
     try {
       const content = await callOpenAI(messages, options);
@@ -379,7 +411,7 @@ export default async req => {
     return jsonResponse(rateLimited ? 429 : 502, {
       ok: false,
       error: rateLimited
-        ? "The free AI provider is rate-limited right now. Try again in a minute, or add OPENAI_API_KEY in Netlify for higher limits."
+        ? "The AI provider is rate-limited right now. Please try again in a minute."
         : "AI is unavailable right now. Please try again shortly.",
     });
   }

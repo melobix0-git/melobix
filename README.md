@@ -96,8 +96,17 @@ points them to CTRIQUEST™. The full **CTRIQUEST™ AI evaluator** lives on the
 Services page at `/services#ctriquest` (`src/components/CtriquestEvaluator.tsx`).
 
 Both call the Netlify Function at `/api/ai` (`netlify/functions/ai.mjs`). The
-function uses `OPENAI_API_KEY` if set in Netlify (scope: Functions), otherwise
-it falls back to the free Pollinations provider. Because this is a real AI
+function prefers **Groq** when `GROQ_API_KEY` is set. In Netlify → Environment
+variables, add `GROQ_API_KEY` with **Functions** scope, then redeploy. Optionally
+set `GROQ_MODEL` (default: `openai/gpt-oss-20b`). This powers both chat and
+CTRIQUEST; no frontend key or model training is needed. Keep keys server-side:
+never use a `VITE_` prefix or commit real credentials.
+
+Groq's free tier has request/token limits; it is not unlimited. If Groq fails
+or hits its quota, the UI shows an error rather than silently switching to a
+paid or different provider. When no Groq key is configured, the existing
+OpenAI (`OPENAI_API_KEY`, optional `OPENAI_MODEL`) / Pollinations fallback
+remains available. Because this is a real AI
 model, idea text is sent to the provider to generate the report — do not paste
 confidential material.
 
