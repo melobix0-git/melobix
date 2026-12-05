@@ -20,8 +20,8 @@ import type { ThemeName } from "@/lib/themes";
    Per-theme artifacts: each destination brings its own visual language.
    ------------------------------------------------------------------------- */
 
-/** Home: drifting neon orbs, film grain and the morphing "MB" blob. */
-function NeonArtifacts() {
+/** Home / cyberpunk: drifting themed orbs, film grain and the morphing "MB" blob. */
+function OrbArtifacts() {
   return (
     <div className="absolute inset-0" aria-hidden="true">
       <div
@@ -265,12 +265,12 @@ function MatrixArtifacts() {
 }
 
 const artifacts: Record<ThemeName, () => ReactElement> = {
-  "dark-neon": NeonArtifacts,
+  melobix: OrbArtifacts,
   monochrome: MonoArtifacts,
   earthy: EarthyArtifacts,
   glass: GlassArtifacts,
   matrix: MatrixArtifacts,
-  cyberpunk: NeonArtifacts,
+  cyberpunk: OrbArtifacts,
 };
 
 /* ---------------------------------------------------------------------------

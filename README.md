@@ -1,8 +1,8 @@
 # Melobix Portfolio
 
-Personal portfolio site. Five pages, each with its own visual theme — dark neon,
-monochrome, warm earthy, glassmorphism and cyberpunk — sharing one navigation,
-one type system and one component set.
+Personal portfolio site. Five pages, each with its own visual theme — Melobix
+black/orange, monochrome, warm earthy, glassmorphism and matrix — sharing one
+navigation, one type system and one component set.
 
 **Stack:** React 19 · TypeScript · Vite 7 · Tailwind CSS 4 · Wouter
 
@@ -53,23 +53,24 @@ All scroll effects run through one shared `requestAnimationFrame` loop
 scrolling never re-renders React. Every effect is disabled or frozen under
 `prefers-reduced-motion`.
 
-| Component        | Effect                                                         |
-| ---------------- | -------------------------------------------------------------- |
+| Component        | Effect                                                          |
+| ---------------- | --------------------------------------------------------------- |
 | `Reveal`         | On-enter entrances: up, rise, flip, pop, zoom, clip wipes, scan |
-| `SplitText`      | Word/char staggered reveal (mask, blur, flip)                  |
-| `ScrubText`      | Words light up as the paragraph scrolls past (scroll-scrubbed) |
-| `Parallax`       | Depth layers (element- or page-scroll driven)                  |
-| `ScrollExit`     | Hero lifts, fades, scales/blurs as it scrolls away             |
-| `ScrollTrack`    | Oversized type band locked to scroll                           |
-| `StackCards`     | Sticky stacking deck                                           |
-| `ScrollTimeline` | Timeline spine that fills with scroll                          |
-| `Marquee`        | `reactive` prop: speeds up / reverses / skews with velocity    |
+| `SplitText`      | Word/char staggered reveal (mask, blur, flip)                   |
+| `ScrubText`      | Words light up as the paragraph scrolls past (scroll-scrubbed)  |
+| `Parallax`       | Depth layers (element- or page-scroll driven)                   |
+| `ScrollExit`     | Hero lifts, fades, scales/blurs as it scrolls away              |
+| `ScrollTrack`    | Oversized type band locked to scroll                            |
+| `StackCards`     | Sticky stacking deck                                            |
+| `ScrollTimeline` | Timeline spine that fills with scroll                           |
+| `Marquee`        | `reactive` prop: speeds up / reverses / skews with velocity     |
 
 Each page uses a mix that matches its theme:
 
-- **Home (neon):** parallax mesh, hero exit, velocity marquee, 3D flip cards, staggered parallax grid, neon scrubbed CTA
+- **Home (Melobix brand):** near-black canvas, burnt-orange accents, white headings, warm top-right parallax glow, hero exit, velocity marquee, 3D flip cards, staggered parallax grid, scrubbed CTA
 - **Projects (monochrome):** character-mask hero, curtain-wipe cards (replay on filter), scroll-locked outlined type bands
 - **About (earthy):** organic parallax, self-reading story, growing timeline, flip framework grid, springy skill chips
+- **Idea Lab (Melobix brand):** free CTRIQUEST™ idea evaluator — local scoring, signals, gaps, and next experiments
 - **Services (glass):** frosted-focus cards, hero that mists over, sticky process deck, fanned pricing
 - **Contact (matrix):** CRT scan-in channels, form fields that "boot" in sequence, decoding headings
 
@@ -79,7 +80,7 @@ Every page ends with `NextPage` (mounted in `Layout`), a big card linking
 to the next page in the nav order (Contact loops back to Home). It renders
 in the **destination's** theme by setting `data-theme` on the card, which
 scopes that theme's CSS variables. It also carries that page's signature
-details: neon orbs and the MB blob, a fanned deck of project logos, the
+details: warm brand orbs and the MB blob, a fanned deck of project logos, the
 portrait in a warm arch, frosted service chips, or live Matrix rain.
 Clicking plays a circular wipe in the next theme (`src/lib/pageTransition.ts`)
 before the route changes. Copy lives in `src/data/nextPage.ts`.

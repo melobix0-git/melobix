@@ -16,19 +16,22 @@
    portal uses this to preview the next page's look inside the current one.
    ------------------------------------------------------------------------- */
 
+/* Home only: the Melobix brand artwork. Near-black and white are sampled
+   from the graphic; the primary orange matches the logo. Lighter copper
+   tones keep small labels, links and focus rings readable on dark cards. */
 :root,
-:root[data-theme="dark-neon"],
-[data-theme="dark-neon"] {
-  --bg: #0a0a0f;
-  --card: #111118;
-  --accent1: #ff3cac;
-  --accent2: #00f5d4;
-  --accent3: #ffe94e;
-  --accent4: #784cff;
-  --text: #f0eeff;
-  --muted: #7a7a9a;
-  --border: rgba(255, 255, 255, 0.07);
-  --nav-bg: rgba(10, 10, 15, 0.6);
+:root[data-theme="melobix"],
+[data-theme="melobix"] {
+  --bg: #0d0b0c;
+  --card: #151112;
+  --accent1: #b13a10;
+  --accent2: #df784a;
+  --accent3: #efa57e;
+  --accent4: #6e2916;
+  --text: #ffffff;
+  --muted: #b7ada8;
+  --border: rgba(255, 153, 112, 0.12);
+  --nav-bg: rgba(13, 11, 12, 0.78);
   --on-accent: #ffffff;
   color-scheme: dark;
 }

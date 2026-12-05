@@ -19,11 +19,11 @@ export interface NextPageInfo {
 export const nextPages: Record<string, NextPageInfo> = {
   "/": {
     label: "Home",
-    theme: "dark-neon",
+    theme: "melobix",
     vibe: "Welcome · Let's build",
     kicker: "Back to the start",
     teaser:
-      "Where design meets code — the full picture of what I build, in neon.",
+      "Where design meets code — the full picture of what I build, in the Melobix brand colors.",
     cta: "Back to Home",
   },
   "/projects": {
@@ -43,6 +43,15 @@ export const nextPages: Record<string, NextPageInfo> = {
     teaser:
       "The engineer-turned-creative behind the work, and the framework he thinks with.",
     cta: "Meet Wonders",
+  },
+  "/ctriquest": {
+    label: "Idea Lab",
+    theme: "melobix",
+    vibe: "Free · CTRIQUEST™",
+    kicker: "Test the idea",
+    teaser:
+      "Run any idea through CTRIQUEST™ — free, private, and straight in your browser.",
+    cta: "Open Idea Lab",
   },
   "/services": {
     label: "Services",

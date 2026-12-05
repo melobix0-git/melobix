@@ -41,45 +41,19 @@ export default function Home() {
 
   return (
     <>
-      {/* Mesh background */}
+      {/* Brand background: the artwork's soft burnt-orange glow falls off
+          from the top-right into near-black, instead of a multicolor mesh. */}
       <div
         className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
         aria-hidden="true"
       >
-        {/* Each blob sits on its own depth plane: they drift apart at
-            different rates as you scroll, giving the mesh real parallax. */}
-        <Parallax
-          mode="page"
-          offset={0.12}
-          className="absolute"
-          style={{ top: "-200px", left: "-150px" }}
-        >
+        <Parallax mode="page" offset={0.04} className="absolute inset-0">
           <div
-            className="w-96 h-96 rounded-full blur-3xl opacity-20 animate-drift"
-            style={{ background: "var(--accent4)" }}
-          />
-        </Parallax>
-        <Parallax
-          mode="page"
-          offset={-0.18}
-          className="absolute"
-          style={{ bottom: "-150px", right: "-100px" }}
-        >
-          <div
-            className="w-80 h-80 rounded-full blur-3xl opacity-20 animate-drift"
-            style={{ background: "var(--accent1)", animationDelay: "-4s" }}
-          />
-        </Parallax>
-        <Parallax
-          mode="page"
-          offset={-0.08}
-          x={0.04}
-          className="absolute"
-          style={{ top: "40%", left: "40%" }}
-        >
-          <div
-            className="w-64 h-64 rounded-full blur-3xl opacity-20 animate-drift"
-            style={{ background: "var(--accent2)", animationDelay: "-8s" }}
+            className="absolute -inset-16 animate-drift"
+            style={{
+              background:
+                "radial-gradient(ellipse 70% 65% at 100% 0%, color-mix(in srgb, var(--accent1) 42%, transparent), transparent 75%)",
+            }}
           />
         </Parallax>
       </div>
@@ -446,7 +420,7 @@ export default function Home() {
           style={{ borderColor: "var(--border)" }}
         >
           <div className="container text-center">
-            {/* Words light up neon one by one as the CTA scrolls into place */}
+            {/* Words light up in brand orange as the CTA scrolls into place */}
             <ScrubText
               as="h2"
               text="Let's build something remarkable."
