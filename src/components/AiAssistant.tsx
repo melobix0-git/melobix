@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useLocation } from "wouter";
 import { createPortal } from "react-dom";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { askAssistant, type AiMessage } from "@/lib/ai";
 
 interface ChatMessage extends AiMessage {
@@ -11,7 +13,7 @@ const welcome: ChatMessage = {
   id: "welcome",
   role: "assistant",
   content:
-    "Hi, I'm Melobix AI. I can help you navigate this site, answer questions about Melobix and his services, or run your idea through CTRIQUEST™. What would you like to do?",
+    "Hi, I'm Melobix AI. I can help you navigate this site, answer questions about Melobix and his services, or open the CTRIQUEST™ evaluator for your idea. What would you like to do?",
 };
 
 const quickActions = [
@@ -107,7 +109,7 @@ export default function AiAssistant() {
           role: "assistant",
           content:
             route === "/services#ctriquest"
-              ? "Perfect — opening the CTRIQUEST™ AI evaluator on Services. Paste your idea there and I’ll score it."
+              ? "Perfect — opening the CTRIQUEST™ AI evaluator on Services. Use a non-confidential summary there to generate your scored report."
               : "Opening that page for you now.",
         },
       ]);
@@ -213,7 +215,7 @@ export default function AiAssistant() {
               Ask, navigate, evaluate
             </h2>
             <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>
-              I can guide you around the site or run CTRIQUEST™ on your idea.
+              Ask about Melobix, explore the site, or open the idea evaluator.
             </p>
           </header>
 
@@ -240,7 +242,46 @@ export default function AiAssistant() {
                       }
                 }
               >
-                {message.content}
+                {message.role === "user" ? (
+                  message.content
+                ) : (
+                  <div className="ai-message break-words">
+                    <ReactMarkdown
+                      remarkPlugins={[remarkGfm]}
+                      components={{
+                        a: ({ href, children }) => {
+                          const internal =
+                            href?.startsWith("/") && !href.startsWith("//");
+                          return (
+                            <a
+                              href={href}
+                              onClick={
+                                internal
+                                  ? event => {
+                                      event.preventDefault();
+                                      goTo(href!);
+                                    }
+                                  : undefined
+                              }
+                              target={internal ? undefined : "_blank"}
+                              rel={internal ? undefined : "noopener noreferrer"}
+                              className="underline underline-offset-2"
+                            >
+                              {children}
+                            </a>
+                          );
+                        },
+                        table: ({ children }) => (
+                          <div className="overflow-x-auto">
+                            <table>{children}</table>
+                          </div>
+                        ),
+                      }}
+                    >
+                      {message.content}
+                    </ReactMarkdown>
+                  </div>
+                )}
               </div>
             ))}
             {loading && (

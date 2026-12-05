@@ -1009,3 +1009,34 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Scoped chat formatting: no raw HTML is enabled in the Markdown renderer. */
+.ai-message > * + * {
+  margin-top: 0.65rem;
+}
+.ai-message ul {
+  list-style: disc;
+  padding-left: 1.1rem;
+}
+.ai-message ol {
+  list-style: decimal;
+  padding-left: 1.1rem;
+}
+.ai-message li + li {
+  margin-top: 0.3rem;
+}
+.ai-message th,
+.ai-message td {
+  border: 1px solid var(--border);
+  padding: 0.4rem;
+  text-align: left;
+}
+.ai-message pre {
+  overflow-x: auto;
+}
+.ai-message h1,
+.ai-message h2,
+.ai-message h3 {
+  font-size: 1rem;
+  font-weight: 700;
+}
