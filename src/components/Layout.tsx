@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useLocation } from "wouter";
+import AiAssistant from "./AiAssistant";
 import Footer from "./Footer";
 import Navigation from "./Navigation";
 import NextPage from "./NextPage";
@@ -32,6 +33,7 @@ export default function Layout({ children }: LayoutProps) {
         </div>
       </main>
       <Footer />
+      <AiAssistant />
     </div>
   );
 }

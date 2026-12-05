@@ -240,6 +240,26 @@ export default function About() {
               {ctriquest.outro}
             </p>
           </Reveal>
+
+          <Reveal variant="pop" delay={320}>
+            <div className="mt-8 text-center">
+              <Magnetic>
+                <Link
+                  href="/services#ctriquest"
+                  className="inline-block rounded-full px-8 py-4 font-semibold transition-transform hover:scale-105"
+                  style={{
+                    background: "var(--accent1)",
+                    color: "var(--on-accent)",
+                  }}
+                >
+                  Try the CTRIQUEST™ AI evaluator →
+                </Link>
+              </Magnetic>
+              <p className="mt-3 text-sm" style={{ color: "var(--muted)" }}>
+                No signup. No API key. Your idea stays in your browser.
+              </p>
+            </div>
+          </Reveal>
         </div>
       </section>
 

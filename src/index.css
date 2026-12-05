@@ -122,11 +122,15 @@
 
 @layer base {
   html {
+    /* Keep off-screen page animations from widening the mobile viewport and
+       pushing fixed controls (including the AI launcher) outside the screen. */
+    overflow-x: clip;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
   }
 
   body {
+    overflow-x: clip;
     font-family: var(--font-sans);
     background: var(--bg);
     color: var(--text);
